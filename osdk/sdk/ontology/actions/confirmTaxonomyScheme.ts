@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace deriveComplianceObligation {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    deadlineDays: {
-      displayName: 'DeadlineDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,46 +53,34 @@ export namespace deriveComplianceObligation {
       nullable: false;
       type: 'string';
     };
-    isMandatory: {
-      displayName: 'IsMandatory';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastReviewDate: {
-      displayName: 'LastReviewDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    membershipId: {
-      displayName: 'MembershipId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    obligationDescription: {
-      displayName: 'ObligationDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    obligationId: {
-      displayName: 'ObligationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    penaltyAmountZar: {
-      displayName: 'PenaltyAmountZar';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    ruleId: {
-      displayName: 'RuleId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,12 +98,16 @@ export namespace deriveComplianceObligation {
   };
 
   /**
-   * Generate a compliance obligation from an existing industry rule and assign it to a member organization.
+   * Confirm ASSOC-9411-ZAF-BUSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly deadlineDays: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,19 +115,15 @@ export namespace deriveComplianceObligation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMandatory?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastReviewDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly membershipId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly obligationDescription: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly obligationId: ActionParam.PrimitiveType<'string'>;
-
-    readonly penaltyAmountZar: ActionParam.PrimitiveType<'double'>;
-
-    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace deriveComplianceObligation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a compliance obligation from an existing industry rule and assign it to a member organization.
+     * Confirm ASSOC-9411-ZAF-BUSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: deriveComplianceObligation.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<deriveComplianceObligation.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Generate a compliance obligation from an existing industry rule and assign it to a member organization.
+ * Confirm ASSOC-9411-ZAF-BUSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} deadlineDays
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMandatory]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewDate]
- * @param {ActionParam.PrimitiveType<"string">} [membershipId]
- * @param {ActionParam.PrimitiveType<"string">} obligationDescription
- * @param {ActionParam.PrimitiveType<"string">} obligationId
- * @param {ActionParam.PrimitiveType<"double">} penaltyAmountZar
- * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface deriveComplianceObligation extends ActionDefinition<deriveComplianceObligation.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'deriveComplianceObligation';
-    description: 'Generate a compliance obligation from an existing industry rule and assign it to a member organization.';
-    displayName: 'Derive Compliance Obligation';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ASSOC-9411-ZAF-BUSA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ComplianceObligation: {
+      Assoc9411ZafBusaSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: deriveComplianceObligation.ParamsDefinition;
-    rid: 'ri.action.derive-compliance-obligation';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'derive-compliance-obligation';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: deriveComplianceObligation.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'deriveComplianceObligation';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'derive-compliance-obligation';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const deriveComplianceObligation: deriveComplianceObligation = {
-  apiName: 'deriveComplianceObligation',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'derive-compliance-obligation',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
