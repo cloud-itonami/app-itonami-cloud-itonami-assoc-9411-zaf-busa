@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { Assoc9411ZafBusaConceptNode } from './Assoc9411ZafBusaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MembershipRecord {
+export namespace Assoc9411ZafBusaCrosswalkEdge {
   export type PropertyKeys =
-    | 'annualDuesZar'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'joinedDate'
-    | 'memberOrganizationName'
-    | 'membershipId'
-    | 'membershipTier'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly obligations: ComplianceObligation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411ZafBusaConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualDuesZar'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualDuesZar: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace MembershipRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly joinedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberOrganizationName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberOrganizationName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly membershipId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,38 @@ export namespace MembershipRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MembershipRecord, MembershipRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411ZafBusaCrosswalkEdge,
+    Assoc9411ZafBusaCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MembershipRecord.Props = keyof MembershipRecord.Props,
-  > = $Osdk.Instance<MembershipRecord, OPTIONS, K>;
+    K extends keyof Assoc9411ZafBusaCrosswalkEdge.Props = keyof Assoc9411ZafBusaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411ZafBusaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MembershipRecord.Props = keyof MembershipRecord.Props,
+    K extends keyof Assoc9411ZafBusaCrosswalkEdge.Props = keyof Assoc9411ZafBusaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MembershipRecord extends $ObjectTypeDefinition {
+export interface Assoc9411ZafBusaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MembershipRecord';
-  primaryKeyApiName: 'membershipId';
+  apiName: 'Assoc9411ZafBusaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MembershipRecord.ObjectSet;
-    props: MembershipRecord.Props;
-    linksType: MembershipRecord.Links;
-    strictProps: MembershipRecord.StrictProps;
-    requiredProps: 'membershipId';
-    apiName: 'MembershipRecord';
-    description: "A record of an organization's membership status within Business Unity South Africa.";
-    displayName: 'BUSA Membership Record';
+    objectSet: Assoc9411ZafBusaCrosswalkEdge.ObjectSet;
+    props: Assoc9411ZafBusaCrosswalkEdge.Props;
+    linksType: Assoc9411ZafBusaCrosswalkEdge.Links;
+    strictProps: Assoc9411ZafBusaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411ZafBusaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-ZAF-BUSA concepts to external registries.';
+    displayName: 'ASSOC-9411-ZAF-BUSA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +163,42 @@ export interface MembershipRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligations: $ObjectMetadata.Link<ComplianceObligation, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411ZafBusaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'membershipId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualDuesZar'
+       *   display name: 'CanonicalTargetId'
        */
-      annualDuesZar: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +220,33 @@ export interface MembershipRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      joinedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberOrganizationName'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberOrganizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipId'
+       *   display name: 'TargetConceptCode'
        */
-      membershipId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'TargetSchemeCode'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +260,23 @@ export interface MembershipRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MembershipRecord';
+    rid: 'ri.Assoc9411ZafBusaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'membershipId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MembershipRecord = {
+export const Assoc9411ZafBusaCrosswalkEdge = {
   type: 'object',
-  apiName: 'MembershipRecord',
+  apiName: 'Assoc9411ZafBusaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'membershipId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MembershipRecord',
+    rid: 'ri.Assoc9411ZafBusaCrosswalkEdge',
   },
-} satisfies MembershipRecord & { internalDoNotUseMetadata: { rid: string } } as MembershipRecord;
+} satisfies Assoc9411ZafBusaCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411ZafBusaCrosswalkEdge;

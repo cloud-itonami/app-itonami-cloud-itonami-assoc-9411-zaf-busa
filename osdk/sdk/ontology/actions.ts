@@ -1,5 +1,3 @@
-export { deriveComplianceObligation } from './actions/deriveComplianceObligation.js';
-export { enrollMemberOrganization } from './actions/enrollMemberOrganization.js';
-export { establishFederationLink } from './actions/establishFederationLink.js';
-export { recordAuditVerification } from './actions/recordAuditVerification.js';
-export { registerIndustryRule } from './actions/registerIndustryRule.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

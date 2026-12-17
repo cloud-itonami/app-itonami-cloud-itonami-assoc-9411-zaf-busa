@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc9411ZafBusaSchemeEntry } from './Assoc9411ZafBusaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FederationLink {
+export namespace Assoc9411ZafBusaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReciprocal'
-    | 'linkEstablishedAt'
-    | 'linkId'
-    | 'peerIso3166'
-    | 'peerRepoSlug'
-    | 'syncFrequencyHours'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly linkedRules: IndustryRule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411ZafBusaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +70,39 @@ export namespace FederationLink {
     /**
      *   property status: active
      *
-     *   display name: 'IsReciprocal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReciprocal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkEstablishedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly linkEstablishedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LinkId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly linkId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeerIso3166'
+     *   display name: 'RootCid'
      */
-    readonly peerIso3166: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeerRepoSlug'
+     *   display name: 'SchemeEntryId'
      */
-    readonly peerRepoSlug: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SyncFrequencyHours'
+     *   display name: 'StorageBackend'
      */
-    readonly syncFrequencyHours: $PropType['integer'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace FederationLink {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FederationLink, FederationLink.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411ZafBusaReceipt, Assoc9411ZafBusaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FederationLink.Props = keyof FederationLink.Props,
-  > = $Osdk.Instance<FederationLink, OPTIONS, K>;
+    K extends keyof Assoc9411ZafBusaReceipt.Props = keyof Assoc9411ZafBusaReceipt.Props,
+  > = $Osdk.Instance<Assoc9411ZafBusaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FederationLink.Props = keyof FederationLink.Props,
+    K extends keyof Assoc9411ZafBusaReceipt.Props = keyof Assoc9411ZafBusaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FederationLink extends $ObjectTypeDefinition {
+export interface Assoc9411ZafBusaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FederationLink';
-  primaryKeyApiName: 'linkId';
+  apiName: 'Assoc9411ZafBusaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FederationLink.ObjectSet;
-    props: FederationLink.Props;
-    linksType: FederationLink.Links;
-    strictProps: FederationLink.StrictProps;
-    requiredProps: 'linkId';
-    apiName: 'FederationLink';
-    description: 'A cross-repository link connecting this BUSA catalog to a peer ISIC 9411 association catalog in the cloud-itonami compliance-fact federation.';
-    displayName: 'Federation Link';
+    objectSet: Assoc9411ZafBusaReceipt.ObjectSet;
+    props: Assoc9411ZafBusaReceipt.Props;
+    linksType: Assoc9411ZafBusaReceipt.Links;
+    strictProps: Assoc9411ZafBusaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411ZafBusaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-ZAF-BUSA.';
+    displayName: 'ASSOC-9411-ZAF-BUSA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface FederationLink extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedRules: $ObjectMetadata.Link<IndustryRule, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411ZafBusaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'linkId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +205,39 @@ export interface FederationLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReciprocal'
+       *   display name: 'OntologyVerificationState'
        */
-      isReciprocal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkEstablishedAt'
+       *   display name: 'ReceiptId'
        */
-      linkEstablishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkId'
+       *   display name: 'RepositoryAnchorId'
        */
-      linkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeerIso3166'
+       *   display name: 'RootCid'
        */
-      peerIso3166: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeerRepoSlug'
+       *   display name: 'SchemeEntryId'
        */
-      peerRepoSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SyncFrequencyHours'
+       *   display name: 'StorageBackend'
        */
-      syncFrequencyHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface FederationLink extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FederationLink';
+    rid: 'ri.Assoc9411ZafBusaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'linkId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FederationLink = {
+export const Assoc9411ZafBusaReceipt = {
   type: 'object',
-  apiName: 'FederationLink',
+  apiName: 'Assoc9411ZafBusaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'linkId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FederationLink',
+    rid: 'ri.Assoc9411ZafBusaReceipt',
   },
-} satisfies FederationLink & { internalDoNotUseMetadata: { rid: string } } as FederationLink;
+} satisfies Assoc9411ZafBusaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411ZafBusaReceipt;
